@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Yakoub!</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Confetti Background Animation */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ff6b6b;
+            animation: confetti-fall 4s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti:nth-child(1) { left: 10%; animation-delay: 0s; background: #4ecdc4; }
+        .confetti:nth-child(2) { left: 20%; animation-delay: 0.5s; background: #45b7d1; }
+        .confetti:nth-child(3) { left: 30%; animation-delay: 1s; background: #96ceb4; }
+        .confetti:nth-child(4) { left: 40%; animation-delay: 1.5s; background: #ffeaa7; }
+        .confetti:nth-child(5) { left: 50%; animation-delay: 2s; background: #fd79a8; }
+        .confetti:nth-child(6) { left: 60%; animation-delay: 0.3s; background: #fdcb6e; }
+        .confetti:nth-child(7) { left: 70%; animation-delay: 0.8s; background: #6c5ce7; }
+        .confetti:nth-child(8) { left: 80%; animation-delay: 1.3s; background: #a29bfe; }
+        .confetti:nth-child(9) { left: 90%; animation-delay: 1.8s; background: #fd79a8; }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .birthday-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .icon-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            animation: slideInTop 1s ease-out;
+        }
+
+        .icon {
+            font-size: 3rem;
+            color: #ff6b6b;
+            animation: glow 2s ease-in-out infinite alternate;
+            transition: transform 0.3s ease;
+        }
+
+        .icon:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .icon.cake { color: #ff6b6b; }
+        .icon.gift { color: #4ecdc4; }
+        .icon.champagne { color: #ffd93d; }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px currentColor;
+            }
+            to {
+                text-shadow: 0 0 30px currentColor, 0 0 40px currentColor;
+            }
+        }
+
+        .main-greeting {
+            margin-bottom: 40px;
+        }
+
+        .greeting-english {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .greeting-multilang {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .greeting-arabic, .greeting-russian {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #636e72;
+            animation: fadeInUp 1.2s ease-out both;
+            transition: color 0.3s ease;
+        }
+
+        .greeting-arabic {
+            font-family: 'Poppins', sans-serif;
+            direction: rtl;
+            animation-delay: 0.6s;
+        }
+
+        .greeting-russian {
+            font-family: 'Poppins', sans-serif;
+            animation-delay: 0.9s;
+        }
+
+        .greeting-arabic:hover, .greeting-russian:hover {
+            color: #2d3436;
+            transform: scale(1.05);
+        }
+
+        .bottom-icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            animation: slideInBottom 1s ease-out 1.2s both;
+        }
+
+        .bottom-icon {
+            font-size: 2rem;
+            color: #ddd;
+            animation: pulse 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .bottom-icon:hover {
+            color: #ff6b6b;
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInTop {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInBottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .birthday-container {
+                padding: 40px 20px;
+                margin: 20px;
+            }
+
+            .greeting-english {
+                font-size: 2.5rem;
+            }
+
+            .greeting-arabic, .greeting-russian {
+                font-size: 1.4rem;
+            }
+
+            .icon {
+                font-size: 2.5rem;
+            }
+
+            .icon-decoration {
+                gap: 20px;
+            }
+
+            .bottom-icons {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .greeting-english {
+                font-size: 2rem;
+            }
+
+            .greeting-arabic, .greeting-russian {
+                font-size: 1.2rem;
+            }
+
+            .icon {
+                font-size: 2rem;
+            }
+
+            .icon-decoration {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Animation -->
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+    <div class="confetti"></div>
+
+    <div class="birthday-container">
+        <!-- Top Icons -->
+        <div class="icon-decoration">
+            <i class="fas fa-cake-candles icon cake"></i>
+            <i class="fas fa-gift icon gift"></i>
+            <i class="fas fa-champagne-glasses icon champagne"></i>
+        </div>
+
+        <!-- Main Greeting Section -->
+        <div class="main-greeting">
+            <h1 class="greeting-english">Happy Birthday Yakoub!</h1>
+            
+            <div class="greeting-multilang">
+                <div class="greeting-arabic">عيد ميلاد سعيد يا يعقوب!</div>
+                <div class="greeting-russian">С Днём Рождения, Якуб!</div>
+            </div>
+        </div>
+
+        <!-- Bottom Decorative Icons -->
+        <div class="bottom-icons">
+            <i class="fas fa-star bottom-icon"></i>
+            <i class="fas fa-heart bottom-icon"></i>
+            <i class="fas fa-star bottom-icon"></i>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive sparkle effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.birthday-container');
+            
+            // Add click sparkle effect
+            container.addEventListener('click', function(e) {
+                createSparkle(e.clientX, e.clientY);
+            });
+            
+            function createSparkle(x, y) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.width = '10px';
+                sparkle.style.height = '10px';
+                sparkle.style.background = '#ffd93d';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.zIndex = '1000';
+                sparkle.style.animation = 'sparkle 0.6s ease-out forwards';
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 600);
+            }
+            
+            // Add sparkle animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes sparkle {
+                    0% {
+                        transform: scale(0) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: scale(1.5) rotate(180deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
